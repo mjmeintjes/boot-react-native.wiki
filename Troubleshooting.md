@@ -53,3 +53,17 @@ When trying to build the android app with 'react-native run-android' get an erro
 
 export ANDROID_HOME=/Users/<username>/Library/Android/sdk/
 export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
+
+*Problem: goog.require could not: cljs.core*
+
+This problem occurs because the unpatched version of the RN packager cannot find dependencies loaded using `goog.require`.
+
+*Solution*
+
+Patch the bundled patch for the packager to the react-native npm module:
+
+```
+$ cd example
+$ patch -d app/node_modules/react-native -p1 < rn-goog-require.patch
+patching file packager/react-packager/src/JSTransformer/worker/extract-dependencies.js
+```
