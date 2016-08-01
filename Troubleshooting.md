@@ -8,7 +8,7 @@ The React Native packager is a long-running process that caches files. Sometimes
 
 *Solution*
 
-Stop the packager terminal and manually start the packager with the `--reset-cache true` option:
+Stop the packager terminal window and manually start the packager with the `--reset-cache true` option:
 
 ```
 app/node_modules/react-native/packager/packager.sh --reset-cache true
