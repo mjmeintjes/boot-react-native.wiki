@@ -41,3 +41,15 @@ The error can occur in a number of different situations:
   This often happens on Android because the Android emulator uses an emulated network device. In this case, the solution is to run `adb reverse tcp:8079 tcp:8079` after the emulator has started.
 * There's a problem with previous JavaScript code. In this case it can be helpful to inspect the app log for earlier error messages.
 
+*Problem: android sdk error*
+
+When trying to build the android app with 'react-native run-android' get an error about SDK location.
+
+```
+> SDK location not found. Define location with sdk.dir in the local.properties file or with an ANDROID_HOME environment variable.
+```
+
+*Solution*
+
+export ANDROID_HOME=/Users/<username>/Library/Android/sdk/
+export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
