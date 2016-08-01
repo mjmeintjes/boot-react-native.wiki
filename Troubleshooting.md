@@ -92,3 +92,18 @@ You've downloaded the latest version of Android so you get an error about the ne
 
 'android list sdk -a', look for the number next to 'Android SDK Build-tools, revision 23.0.1' 
 'android update sdk -a -u -t <number>'
+
+
+*Problem: Android builder device list error*
+
+You see this error
+```
+com.android.builder.testing.api.DeviceException: Timeout getting device list.
+```
+
+*Solution*
+
+Go to settings/ADB in Genymotion and add the path to your Android SDK under "Use custom Android SDK tools"
+ex. /Users/<username>/Library/Android/sdk
+
+
