@@ -41,7 +41,7 @@ The error can occur in a number of different situations:
   This often happens on Android because the Android emulator uses an emulated network device. In this case, the solution is to run `adb reverse tcp:8079 tcp:8079` after the emulator has started.
 * There's a problem with previous JavaScript code. In this case it can be helpful to inspect the app log for earlier error messages.
 
-*Problem: android sdk error*
+*Problem: Android sdk location error*
 
 When trying to build the android app with 'react-native run-android' get an error about SDK location.
 
@@ -67,3 +67,28 @@ $ cd example
 $ patch -d app/node_modules/react-native -p1 < rn-goog-require.patch
 patching file packager/react-packager/src/JSTransformer/worker/extract-dependencies.js
 ```
+
+*Problem: Android version error*
+
+You've downloaded the latest version of Android so you get messages asking for android 23.
+
+```
+> failed to find target with hash string 'android-23' in: /Users/chelseymitchell/Library/Android/sdk
+```
+
+*Solution*
+
+Go to the Android SDK manager, select API level 23, and install. 
+
+*Problem: Android Build Tools version error*
+
+You've downloaded the latest version of Android so you get an error about the necessary Build Tools version.
+
+```
+> failed to find Build Tools revision 23.0.1
+```
+
+*Solution*
+
+'android list sdk -a', look for the number next to 'Android SDK Build-tools, revision 23.0.1' 
+'android update sdk -a -u -t <number>'
