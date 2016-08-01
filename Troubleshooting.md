@@ -51,8 +51,10 @@ When trying to build the android app with 'react-native run-android' get an erro
 
 *Solution*
 
+```
 export ANDROID_HOME=/Users/<username>/Library/Android/sdk/
 export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
+```
 
 *Problem: goog.require could not: cljs.core*
 
@@ -73,7 +75,7 @@ patching file packager/react-packager/src/JSTransformer/worker/extract-dependenc
 You've downloaded the latest version of Android so you get messages asking for android 23.
 
 ```
-> failed to find target with hash string 'android-23' in: /Users/chelseymitchell/Library/Android/sdk
+> failed to find target with hash string 'android-23' in: /Users/<username>/Library/Android/sdk
 ```
 
 *Solution*
@@ -104,6 +106,6 @@ com.android.builder.testing.api.DeviceException: Timeout getting device list.
 *Solution*
 
 Go to settings/ADB in Genymotion and add the path to your Android SDK under "Use custom Android SDK tools"
-ex. /Users/<username>/Library/Android/sdk
+ex. `/Users/<username>/Library/Android/sdk`
 
 
