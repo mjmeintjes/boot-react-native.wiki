@@ -2,6 +2,18 @@
 
 The react-native ecosystem is young and moves fast. As a result, it's easy to run into issues. This page is intended to collect common problems and useful solutions.
 
+*Problem: errors persist despite changes, files don't seem to be updated*
+
+The React Native packager is a long-running process that caches files. Sometimes it fails to notice that a file has changed, especially in the `node_modules` folder.
+
+*Solution*
+
+Stop the packager terminal and manually start the packager with the `--reset-cache true` option:
+
+```
+app/node_modules/react-native/packager/packager.sh --reset-cache true
+```
+
 *Problem: cluttered ios-log*
 
 Looking at my iOS simulator log using `react-native log-ios`, there are many warning and error messages. For example:
