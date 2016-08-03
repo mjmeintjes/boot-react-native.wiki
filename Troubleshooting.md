@@ -68,6 +68,7 @@ Patch the bundled patch for the packager to the react-native npm module:
 $ cd example
 $ patch -d app/node_modules/react-native -p1 < rn-goog-require.patch
 patching file packager/react-packager/src/JSTransformer/worker/extract-dependencies.js
+$ app/node_modules/react-native/packager/packager.sh --reset-cache true
 ```
 
 *Problem: Android version error*
