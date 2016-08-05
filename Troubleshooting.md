@@ -109,4 +109,12 @@ com.android.builder.testing.api.DeviceException: Timeout getting device list.
 Go to settings/ADB in Genymotion and add the path to your Android SDK under "Use custom Android SDK tools"
 ex. `/Users/<username>/Library/Android/sdk`
 
+*Problem: FATAL ERROR: CALL_AND_RETRY_LAST Allocation failed - process out of memory*
 
+The issue is that the RN packager (`react-native bundle`) has trouble bundling Google Closure-generated files and runs out of memory.
+
+*Solution*
+
+- instead of using advanced optimization, use simple optimization
+- call `node` with the `--max_old_space_size=4096` flag
+- for more options, see the [github issue](https://github.com/facebook/react-native/issues/5196).
