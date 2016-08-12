@@ -14,6 +14,20 @@ Stop the packager terminal window and manually start the packager with the `--re
 app/node_modules/react-native/packager/packager.sh --reset-cache true
 ```
 
+You should also clear watchman's state:
+
+```
+watchman watch-del-all
+```
+
+If that doesn't help, clear the temp files manually
+
+```
+find "$TMPDIR" -name "react-*"   -exec rm -rf {} \;
+```
+
+
+
 *Problem: cluttered ios-log*
 
 Looking at my iOS simulator log using `react-native log-ios`, there are many warning and error messages. For example:
