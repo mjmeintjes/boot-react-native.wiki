@@ -132,3 +132,23 @@ The issue is that the RN packager (`react-native bundle`) has trouble bundling G
 - instead of using advanced optimization, use simple optimization
 - call `node` with the `--max_old_space_size=4096` flag
 - for more options, see the [github issue](https://github.com/facebook/react-native/issues/5196).
+
+*Problem: error requiring assets after reloading*
+
+When reloading a cljs file that requires an asset (image) using `(js/require "../logo.png")`, an error appears:
+
+```
+Requiring unknown module "..//logo.png"
+```
+
+The problem is that, when a file is loaded using `boot-reload`, the file doesn't properly pass through the RN packager.
+
+*Solution*
+
+Use `defonce` to make sure images are required only the first time the namespace is loaded:
+
+```
+(defonce logo (js/require ".../logo.png"))
+```
+
+Also see [this issue](https://github.com/mjmeintjes/boot-react-native/issues/67)
