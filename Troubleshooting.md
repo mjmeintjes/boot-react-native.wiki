@@ -70,7 +70,7 @@ export ANDROID_HOME=/Users/<username>/Library/Android/sdk/
 export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
 ```
 
-#### Problem: goog.require could not: cljs.core
+#### Problem: goog.require could not find: cljs.core
 
 This problem occurs because the unpatched version of the RN packager cannot find dependencies loaded using `goog.require`.
 
