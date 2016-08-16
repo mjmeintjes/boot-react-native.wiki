@@ -2,7 +2,7 @@
 
 The react-native ecosystem is young and moves fast. As a result, it's easy to run into issues. This page is intended to collect common problems and useful solutions.
 
-*Problem: errors persist despite changes, files don't seem to be updated*
+#### Problem: errors persist despite changes, files don't seem to be updated
 
 The React Native packager is a long-running process that caches files. Sometimes it fails to notice that a file has changed, especially in the `node_modules` folder.
 
@@ -28,7 +28,7 @@ find "$TMPDIR" -name "react-*"   -exec rm -rf {} \;
 
 
 
-*Problem: cluttered ios-log*
+#### Problem: cluttered ios-log
 
 Looking at my iOS simulator log using `react-native log-ios`, there are many warning and error messages. For example:
 
@@ -41,7 +41,7 @@ Jul 30 13:04:36 Computer Unknown[44995] <Error>:
 
 As far as I can tell, these messages are expected to occur in the iOS simulator and harmless. There's no known way to hide these (useless) warnings.
 
-*Problem: console.error "Reload websocket error"*
+#### Problem: console.error "Reload websocket error"
 
 This red screen means that the ClojureScript code cannot create a connection to the "Boot Reload" websocket.
 
@@ -55,7 +55,7 @@ The error can occur in a number of different situations:
   This often happens on Android because the Android emulator uses an emulated network device. In this case, the solution is to run `adb reverse tcp:8079 tcp:8079` after the emulator has started.
 * There's a problem with previous JavaScript code. In this case it can be helpful to inspect the app log for earlier error messages.
 
-*Problem: Android sdk location error*
+#### Problem: Android sdk location error
 
 When trying to build the android app with 'react-native run-android' get an error about SDK location.
 
@@ -70,7 +70,7 @@ export ANDROID_HOME=/Users/<username>/Library/Android/sdk/
 export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
 ```
 
-*Problem: goog.require could not: cljs.core*
+#### Problem: goog.require could not: cljs.core
 
 This problem occurs because the unpatched version of the RN packager cannot find dependencies loaded using `goog.require`.
 
@@ -85,7 +85,7 @@ patching file packager/react-packager/src/JSTransformer/worker/extract-dependenc
 $ app/node_modules/react-native/packager/packager.sh --reset-cache true
 ```
 
-*Problem: Android version error*
+#### Problem: Android version error
 
 You've downloaded the latest version of Android so you get messages asking for android 23.
 
@@ -97,7 +97,7 @@ You've downloaded the latest version of Android so you get messages asking for a
 
 Go to the Android SDK manager, select API level 23, and install. 
 
-*Problem: Android Build Tools version error*
+#### Problem: Android Build Tools version error
 
 You've downloaded the latest version of Android so you get an error about the necessary Build Tools version.
 
@@ -111,7 +111,7 @@ You've downloaded the latest version of Android so you get an error about the ne
 'android update sdk -a -u -t <number>'
 
 
-*Problem: Android builder device list error*
+#### Problem: Android builder device list error
 
 You see this error
 ```
@@ -123,7 +123,7 @@ com.android.builder.testing.api.DeviceException: Timeout getting device list.
 Go to settings/ADB in Genymotion and add the path to your Android SDK under "Use custom Android SDK tools"
 ex. `/Users/<username>/Library/Android/sdk`
 
-*Problem: FATAL ERROR: CALL_AND_RETRY_LAST Allocation failed - process out of memory*
+#### Problem: FATAL ERROR: CALL_AND_RETRY_LAST Allocation failed - process out of memory
 
 The issue is that the RN packager (`react-native bundle`) has trouble bundling Google Closure-generated files and runs out of memory.
 
@@ -133,7 +133,7 @@ The issue is that the RN packager (`react-native bundle`) has trouble bundling G
 - call `node` with the `--max_old_space_size=4096` flag
 - for more options, see the [github issue](https://github.com/facebook/react-native/issues/5196).
 
-*Problem: error requiring assets after reloading*
+#### Problem: error requiring assets after reloading
 
 When reloading a cljs file that requires an asset (image) using `(js/require "../logo.png")`, an error appears:
 
