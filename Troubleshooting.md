@@ -152,3 +152,13 @@ Use `defonce` to make sure images are required only the first time the namespace
 ```
 
 Also see [this issue](https://github.com/mjmeintjes/boot-react-native/issues/67)
+
+#### Problem: Unable to execute JS call: __fbBatchedBridge is undefined
+
+On startup you see a Red Screen containing the message `Unable to execute JS call: __fbBatchedBridge is undefined`.
+
+This often happens when building a release version of the app using an "offline bundle". The error is typically a red herring. It indicates that something went wrong during the JavaScript (ClojureScript) initialization phase earlier in the execution of the program.
+
+*Solution*
+
+Look at the device/simulator log if any exceptions or error messages were printed out before the issue. It's also worth inspecting the offline bundle to see if it was built correctly.
