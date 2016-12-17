@@ -162,3 +162,16 @@ This often happens when building a release version of the app using an "offline 
 *Solution*
 
 Look at the device/simulator log if any exceptions or error messages were printed out before the issue. It's also worth inspecting the offline bundle to see if it was built correctly.
+
+
+#### Problem: Error watching for file changes: EMFILE
+
+![ERROR Error watching for file changes EMFILE](https://cloud.githubusercontent.com/assets/97496/21287951/aef8767e-c4b1-11e6-9d35-32e64d0c952f.png)
+
+
+*Solution*
+
+```
+brew install watchman
+```
+
