@@ -5,6 +5,9 @@ Note that typically these snippets work similarly for both re-natal and boot-rea
 ## react-native-video
 
 ```clojure
+
+;; in package.json: "react-native-video": "^0.9.0"
+
 (def video (r/adapt-react-class (.-default (js/require "react-native-video/Video.js"))))
 
 (defn my-ui []
