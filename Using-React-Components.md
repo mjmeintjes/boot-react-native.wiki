@@ -17,3 +17,9 @@ Note that typically these snippets work similarly for both re-natal and boot-rea
           :style {:width 400 :height 300)
           :resizeMode "cover"}])
 ```
+
+## Navigator
+
+The Navigator component is tricky to use even from Javascript. The fundamental issue is that the Navigator API is inherently imperative, clashing with some React best practices. To learn how to use Navigator, a good first step is to read the [official guide](https://facebook.github.io/react-native/docs/navigation.html). Next, you need to translate this code to ClojureScript and Reagent.
+
+Check [elelome's example](https://github.com/ejelome/rn-rn/blob/master/12-using-navigators/using-navigators/src/using_navigators/android/core.cljs) (and [part two](https://github.com/ejelome/rn-rn/blob/master/12-using-navigators/using-navigators/src/using_navigators/android/my_scene.cljs)) for how such a translation can work.
